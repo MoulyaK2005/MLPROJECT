@@ -47,7 +47,7 @@
 
                 <input type="text" id="videoUrl" placeholder="Paste YouTube video URL">
 
-                <button id="analyzeBtn">
+                <button type="button" id="analyzeBtn">
 
                     ANALYZE
 
@@ -124,6 +124,7 @@
             </div>
 
         </section>
+        <div id="output"></div>
         <section class="analysis-section">
             <div class="analysis-card">
 
@@ -254,6 +255,17 @@
 
             </div>
         </section>
+        <table>
+    <thead>
+        <tr>
+            <th>Comment</th>
+            <th>Spam</th>
+            <th>Sentiment</th>
+        </tr>
+    </thead>
+
+    <tbody id="commentTable"></tbody>
+</table>
         <footer>
 
             <p>
