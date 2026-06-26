@@ -44,11 +44,11 @@ def fetch_youtube_comments(url: str):
 
         video_details = get_video_details(video_id)
 
-        df = pd.DataFrame(comments)
+        df_comments = pd.DataFrame(comments)
 
-        df.to_csv(
-            "data/raw/comments.csv",
-            index=False
+        df_comments.to_csv(
+       "data/raw/comments.csv",
+        index=False
         )
         logger.debug("Saved comments to data/raw/comments.csv")
 
@@ -94,39 +94,31 @@ def analyze(data: dict):
                 "error": "No comments found"
             }
 
-        comment_texts = []
-        for comment in comments:
-            if (
-                "comment" in comment
-                and comment["comment"]
-                and isinstance(
-                    comment["comment"],
-                    str
-                )
-            ):
-                cleaned_comment = (
-                    comment["comment"].strip()
-                )
+        # Create DataFrame with all comment details
+        df_comments = pd.DataFrame(comments)
 
-                if cleaned_comment != "":
-                    comment_texts.append(
-                        cleaned_comment
-                    )
+        # Extract only comment text for ML
+        comment_texts = (
+            df_comments["comment"]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+        )
+
+        comment_texts = comment_texts[
+            comment_texts != ""
+        ].tolist()
 
         if len(comment_texts) == 0:
             logger.warning("No valid comments found after cleaning")
             return {
-                "error":
-                "No valid comments found"
+                "error": "No valid comments found"
             }
 
         total_comments = len(comment_texts)
         logger.info("Total comments extracted: %s", total_comments)
 
-        df_comments = pd.DataFrame({
-            "comment": comment_texts
-        })
-
+        # Save ALL columns (author, comment, likes, published_at)
         df_comments.to_csv(
             "data/raw/comments.csv",
             index=False

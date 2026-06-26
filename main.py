@@ -2,17 +2,6 @@ import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-<<<<<<< HEAD
-=======
-from app.routes.youtube_routes import router as youtube_router
-from app.routes.topic_routes import router as topic_router
-from app.routes.comment_routes import router as comment_router
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s %(levelname)s %(name)s %(message)s"
-)
->>>>>>> 4b68531 (aisum, keywords)
 
 app = FastAPI()
 
@@ -25,7 +14,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-<<<<<<< HEAD
+
 # Dummy function (replace with your real YouTube logic)
 def get_comments(url):
     # simulate comments safely
@@ -34,7 +23,9 @@ def get_comments(url):
 app.include_router(youtube_router)
 app.include_router(topic_router)
 app.include_router(comment_router)
->>>>>>> 4b68531 (aisum, keywords)
+
+app.include_router(router)
+
 
 
 @app.get("/fetch-comments")
